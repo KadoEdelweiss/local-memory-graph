@@ -77,5 +77,5 @@ def shared_keywords(left: str, right: str, limit: int = 5) -> list[str]:
     left_counts = term_vector(left)
     right_counts = term_vector(right)
     shared = set(left_counts) & set(right_counts)
-    ranked = sorted(shared, key=lambda token: left_counts[token] + right_counts[token], reverse=True)
+    ranked = sorted(shared, key=lambda token: (-(left_counts[token] + right_counts[token]), token))
     return ranked[:limit]
