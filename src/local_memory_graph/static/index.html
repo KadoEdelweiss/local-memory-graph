@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Local Memory Graph</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Local Memory Graph</h1>
+        <p>Private notes, local search, and idea links.</p>
+      </div>
+      <button id="refresh" type="button">Refresh</button>
+    </header>
+
+    <main class="layout">
+      <section class="panel composer">
+        <h2>Capture</h2>
+        <form id="note-form">
+          <label>
+            Title
+            <input id="title" name="title" autocomplete="off" required maxlength="160">
+          </label>
+          <label>
+            Note
+            <textarea id="body" name="body" required rows="9"></textarea>
+          </label>
+          <button type="submit">Add note</button>
+        </form>
+      </section>
+
+      <section class="panel graph-panel">
+        <div class="section-head">
+          <h2>Graph</h2>
+          <span id="graph-count">0 links</span>
+        </div>
+        <canvas id="graph" width="980" height="620"></canvas>
+      </section>
+
+      <section class="panel notes-panel">
+        <div class="section-head">
+          <h2>Notes</h2>
+          <input id="search" type="search" placeholder="Search notes">
+        </div>
+        <div id="notes" class="notes"></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
